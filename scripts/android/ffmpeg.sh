@@ -477,7 +477,7 @@ fi
   --disable-encoders \
   --enable-encoder=aac,libmp3lame,libopenh264,movtext,pcm_f32le,pcm_s24le \
   --disable-muxers \
-  --enable-muxer=ffmetadata,mp3,mp4,pcm_f32le,wav \
+  --enable-muxer=ffmetadata,mp3,mp4,null,pcm_f32le,wav \
   --disable-demuxers \
   --enable-demuxer=aac,ac3,aiff,asf,au,avi,caf,ffmetadata,flv,gif,matroska,mov,mp3,mpegps,mpegvideo,ogg,srt,wav \
   --disable-protocols \
