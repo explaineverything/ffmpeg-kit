@@ -395,6 +395,7 @@ cd "${BASEDIR}"/src/"${LIB_NAME}" 1>>"${BASEDIR}"/build.log 2>&1 || return 1
 git checkout libavformat/file.c 1>>"${BASEDIR}"/build.log 2>&1
 git checkout libavformat/protocols.c 1>>"${BASEDIR}"/build.log 2>&1
 git checkout libavutil 1>>"${BASEDIR}"/build.log 2>&1
+git checkout libavcodec/tiff.c 1>>"${BASEDIR}"/build.log 2>&1
 
 # 1. Use thread local log levels
 ${SED_INLINE} 's/static int av_log_level/__thread int av_log_level/g' "${BASEDIR}"/src/"${LIB_NAME}"/libavutil/log.c 1>>"${BASEDIR}"/build.log 2>&1 || return 1
@@ -411,6 +412,10 @@ else
   cat libavformat/protocols.c.tmp > libavformat/protocols.c
   echo -e "\nINFO: Enabled custom ffmpeg-kit protocols\n" 1>>"${BASEDIR}"/build.log 2>&1
 fi
+
+# 3. Decode a TIFF without the RowsPerStrip tag in one strip of all components (e.g. an RGBA image of an ActivInspire
+#    flipchart), which FFmpeg 6.0+ rejects with "rps 0 invalid" (FFmpeg 5.1 decoded it)
+git apply ../../tools/patch/ffmpeg/libavcodec_tiff.patch 1>>"${BASEDIR}"/build.log 2>&1 || return 1
 
 ###################################################################
 
