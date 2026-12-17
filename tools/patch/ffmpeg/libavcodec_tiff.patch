@@ -1,0 +1,16 @@
+diff --git a/libavcodec/tiff.c b/libavcodec/tiff.c
+index 1a1879d..4e3e754 100644
+--- a/libavcodec/tiff.c
++++ b/libavcodec/tiff.c
+@@ -1403,7 +1403,10 @@ static int tiff_decode_tag(TiffContext *s, AVFrame *frame)
+         } else
+             s->strippos = off;
+         s->strips = count;
+-        if (s->strips == s->bppcount)
++        /* Without the RowsPerStrip tag the whole image is one strip (TIFF 6.0: default 2**32-1): one strip of all
++           components (PlanarConfiguration 1, e.g. an RGBA image of an ActivInspire flipchart) or one strip of each
++           component (PlanarConfiguration 2). Only the latter was handled, so the former failed with "rps 0 invalid". */
++        if (s->strips == 1 || s->strips == s->bppcount)
+             s->rps = s->height;
+         s->sot = type;
+         break;

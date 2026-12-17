@@ -43,6 +43,17 @@ prebuilt/bundle-android-aar/ffmpeg-kit/ffmpeg-kit.aar
 
    **Note:** The smart-exception dependency is required because local AAR files don't automatically resolve transitive dependencies.
 
+## 🩹 FFmpeg source patches
+
+Besides the changes of ffmpeg-kit itself (thread local log levels in `libavutil/log.c`, the SAF protocol in
+`libavformat/file.c`, `libavformat/protocols.c`, `libavutil/file.*`), `scripts/android/ffmpeg.sh` applies these patches
+to the FFmpeg source (`src/ffmpeg`) before building:
+
+- `tools/patch/ffmpeg/libavcodec_tiff.patch`: the tiff decoder of FFmpeg 6.0+ rejects a TIFF without the RowsPerStrip
+  tag in one strip of all components ("rps 0 invalid"), e.g. the RGBA images of ActivInspire flipcharts, which
+  FFmpeg 5.1 decoded. Without the tag the whole image is one strip, as in the TIFF specification. Check whether it
+  still applies when moving to another FFmpeg version (unfixed upstream up to n9.1).
+
 ## 📃 References
 
 - <https://github.com/arthenica/ffmpeg-kit/wiki/How-to-Decrease-Binary-Size>
